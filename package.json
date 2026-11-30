@@ -1,6 +1,6 @@
 {
   "name": "@kalyx_wallet/sign-guard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Explain what a crypto wallet is about to sign, in plain words, and flag drainer traps (unlimited approvals, setApprovalForAll, Permit, address poisoning). EVM, Solana, Bitcoin.",
   "license": "Apache-2.0",
   "author": "KALYX",
