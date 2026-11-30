@@ -1,0 +1,31 @@
+{
+  "name": "kalyx-sign-guard",
+  "version": "0.1.0",
+  "description": "Explain what a crypto wallet is about to sign, in plain words, and flag drainer traps (unlimited approvals, setApprovalForAll, Permit, address poisoning). EVM, Solana, Bitcoin.",
+  "license": "Apache-2.0",
+  "author": "KALYX",
+  "homepage": "https://kalyxwallet.com",
+  "keywords": ["wallet", "crypto", "security", "drainer", "approve", "permit", "eip-712", "phishing", "solana", "bitcoin", "psbt"],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "LICENSE", "NOTICE", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@scure/base": "^1.2.6",
+    "@scure/btc-signer": "^2.3.0",
+    "ethers": "^6.17.0"
+  },
+  "devDependencies": {
+    "@noble/curves": "^1.9.7",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
