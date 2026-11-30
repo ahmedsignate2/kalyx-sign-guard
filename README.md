@@ -1,8 +1,8 @@
-# kalyx-sign-guard
+# @kalyx_wallet/sign-guard
 
 Tell users what they are about to sign, in plain words, before they sign it.
 
-`kalyx-sign-guard` reads a wallet signature request and returns a short explanation with a risk level: `none`, `warning` or `danger`. It catches the traps drainers rely on:
+`@kalyx_wallet/sign-guard` reads a wallet signature request and returns a short explanation with a risk level: `none`, `warning` or `danger`. It catches the traps drainers rely on:
 
 - unlimited token approvals (`approve` with max amount)
 - `setApprovalForAll` (control of a whole NFT collection)
@@ -20,13 +20,13 @@ No network calls. No keys. No UI. Pure functions, about 1,800 lines of TypeScrip
 ## Install
 
 ```sh
-npm install kalyx-sign-guard
+npm install @kalyx_wallet/sign-guard
 ```
 
 ## Example
 
 ```ts
-import { decodeTx, explainRequest } from 'kalyx-sign-guard';
+import { decodeTx, explainRequest } from '@kalyx_wallet/sign-guard';
 
 const decoded = decodeTx({ to: tx.to, value: tx.value, data: tx.data });
 const e = explainRequest({ kind: 'tx', domain: 'some-dapp.xyz', decoded });
@@ -45,7 +45,7 @@ Typed data (EIP-712), personal messages, Solana and Bitcoin work the same way: s
 Texts are keys (`ExplainKey`), so you can show them in any language. English is used by default. French is included:
 
 ```ts
-import { explainRequest, makeTranslator, fr } from 'kalyx-sign-guard';
+import { explainRequest, makeTranslator, fr } from '@kalyx_wallet/sign-guard';
 explainRequest({ ...input, t: makeTranslator(fr) });
 ```
 
@@ -62,7 +62,7 @@ explainRequest({ kind: 'tx', decoded, simulation: { source: 'node', changes, app
 ## Address poisoning
 
 ```ts
-import { detectPoisoning } from 'kalyx-sign-guard';
+import { detectPoisoning } from '@kalyx_wallet/sign-guard';
 detectPoisoning(pastedAddress, knownAddresses); // { lookalike: '0xd8dA…f8F7', … } or null
 ```
 

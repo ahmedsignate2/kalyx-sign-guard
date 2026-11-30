@@ -1,21 +1,44 @@
 {
-  "name": "kalyx-sign-guard",
+  "name": "@kalyx_wallet/sign-guard",
   "version": "0.1.0",
   "description": "Explain what a crypto wallet is about to sign, in plain words, and flag drainer traps (unlimited approvals, setApprovalForAll, Permit, address poisoning). EVM, Solana, Bitcoin.",
   "license": "Apache-2.0",
   "author": "KALYX",
   "homepage": "https://kalyxwallet.com",
-  "keywords": ["wallet", "crypto", "security", "drainer", "approve", "permit", "eip-712", "phishing", "solana", "bitcoin", "psbt"],
+  "keywords": [
+    "wallet",
+    "crypto",
+    "security",
+    "drainer",
+    "approve",
+    "permit",
+    "eip-712",
+    "phishing",
+    "solana",
+    "bitcoin",
+    "psbt"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist", "LICENSE", "NOTICE", "README.md"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
   },
   "dependencies": {
     "@noble/hashes": "^1.8.0",
@@ -27,5 +50,12 @@
     "@noble/curves": "^1.9.7",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmedsignate2/kalyx-sign-guard.git"
   }
 }
